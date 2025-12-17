@@ -1,0 +1,279 @@
+/* Dancing Cat Container */
+.dancing-cat-container {
+  text-align: center;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* Title */
+.title {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  margin-bottom: 1rem;
+}
+
+/* Cat Wrapper */
+.cat-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  perspective: 1000px;
+}
+
+/* Dancing Cat Image */
+.dancing-cat {
+  width: 200px;
+  height: 200px;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+  will-change: transform;
+  transform-origin: center center;
+}
+
+/* Dancing Animation */
+.dancing-cat.dancing {
+  animation:
+    dance 2s ease-in-out infinite,
+    bounce 1s ease-in-out infinite,
+    wiggle 0.5s ease-in-out infinite;
+}
+
+/* Paused State */
+.dancing-cat.paused {
+  animation: none;
+  transform: translateY(0) rotate(0deg) scale(1);
+}
+
+/* Dance Keyframes - Main rotation and movement */
+@keyframes dance {
+  0%, 100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  25% {
+    transform: translateX(-20px) rotate(-10deg);
+  }
+  50% {
+    transform: translateX(0) rotate(0deg);
+  }
+  75% {
+    transform: translateX(20px) rotate(10deg);
+  }
+}
+
+/* Bounce Keyframes - Vertical jumping */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-30px) scale(1.1);
+  }
+}
+
+/* Wiggle Keyframes - Quick shake effect */
+@keyframes wiggle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-5deg);
+  }
+  75% {
+    transform: rotate(5deg);
+  }
+}
+
+/* Control Button */
+.control-button {
+  padding: 1rem 2rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #ffffff;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: 3px solid #ffffff;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.control-button:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.control-button:active {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Instruction Text */
+.instruction {
+  font-size: 1.1rem;
+  color: #ffffff;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+  margin-top: 0.5rem;
+  font-weight: 500;
+}
+
+/* Performance Optimization */
+.dancing-cat,
+.control-button {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+}
+
+/* Responsive Design */
+
+/* Mobile Phones (Portrait) */
+@media screen and (max-width: 480px) {
+  .title {
+    font-size: 2rem;
+  }
+
+  .dancing-cat {
+    width: 150px;
+    height: 150px;
+  }
+
+  .cat-wrapper {
+    min-height: 200px;
+  }
+
+  .control-button {
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  .instruction {
+    font-size: 0.9rem;
+  }
+
+  .dancing-cat-container {
+    padding: 1rem;
+    gap: 1.5rem;
+  }
+}
+
+/* Mobile Phones (Landscape) & Small Tablets */
+@media screen and (min-width: 481px) and (max-width: 768px) {
+  .title {
+    font-size: 2.5rem;
+  }
+
+  .dancing-cat {
+    width: 180px;
+    height: 180px;
+  }
+
+  .cat-wrapper {
+    min-height: 250px;
+  }
+
+  .control-button {
+    padding: 0.9rem 1.8rem;
+    font-size: 1.1rem;
+  }
+
+  .instruction {
+    font-size: 1rem;
+  }
+}
+
+/* Tablets & Small Laptops */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+  .title {
+    font-size: 2.8rem;
+  }
+
+  .dancing-cat {
+    width: 220px;
+    height: 220px;
+  }
+
+  .cat-wrapper {
+    min-height: 280px;
+  }
+}
+
+/* Large Screens */
+@media screen and (min-width: 1025px) {
+  .title {
+    font-size: 3.5rem;
+  }
+
+  .dancing-cat {
+    width: 250px;
+    height: 250px;
+  }
+
+  .cat-wrapper {
+    min-height: 350px;
+  }
+
+  .control-button {
+    padding: 1.2rem 2.5rem;
+    font-size: 1.3rem;
+  }
+
+  .instruction {
+    font-size: 1.2rem;
+  }
+}
+
+/* Touch Device Optimization */
+@media (hover: none) and (pointer: coarse) {
+  .control-button {
+    padding: 1.2rem 2.5rem;
+    font-size: 1.3rem;
+    min-height: 48px;
+    min-width: 48px;
+  }
+
+  .control-button:active {
+    transform: scale(0.95);
+  }
+}
+
+/* Landscape Orientation */
+@media screen and (max-height: 600px) and (orientation: landscape) {
+  .dancing-cat-container {
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .title {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .dancing-cat {
+    width: 120px;
+    height: 120px;
+  }
+
+  .cat-wrapper {
+    min-height: 150px;
+  }
+
+  .control-button {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+  }
+
+  .instruction {
+    font-size: 0.8rem;
+    margin-top: 0;
+  }
+}
